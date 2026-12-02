@@ -13,13 +13,28 @@
 
 #set document(
   title: [Presentation],
-  author: "Gray Espinoza",
+  author: "Samuel Dubois and Gray Espinoza",
 )
 
 #title-slide[
   = Julia and Mandelbrot Sets
   Samuel Dubois and Gray Espinoza
 ]
+
+== Newton's Method (Real Numbers)
+Given a function $f(x)$, guess $x_0$ as a solution to $f(x)=0$. Generate a new guess $x_1$ using $x_1=x_0 - frac(f(x_0), f'(x_0))$. In general, $ x_(k+1)=x_k - frac(f(x_k), f'(x_k)). $ This creates a sequence of points called iterates of $x_0$.
+
+== Newton's Method (Complex Numbers)
+For a cubic polynomial, assign red, green, and blue to each root. Create a rectangular region $R$ that covers each root and partition into equal rectangles $R_(i j)$. Choose a point $z_0$ at the center of each rectangle.
+1. Calculate $N(z_(i j))$ using $N(z)=z-frac(f(z),f'(z))$ until within some $epsilon$ tolerance of a root or until the number of iterations goes beyond some max.
+2. If the iteration gets within the $epsilon$ tolerance of a root, color the rectangle with the root's respective color. Otherwise, color it yellow.
+#pagebreak()
+Example: $f(z)=z^3+(-0.26+0.02i)z+(-0.74+0.02i)$
+#figure(
+  image("the-rabbit.png", width: 60%),
+  caption: [The Rabbit],
+)
+A fractal is an object that is self-similar and infinitely replicating.
 
 == The Orbit of $z_0$
 #definition-box(outlined: false)[The Orbit of $z_0$][
